@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Zexx Clan | by Kenzz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+        
+        body {
+            background-color: #020617;
+            color: #f1f5f9;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .font-gaming { font-family: 'Orbitron', sans-serif; }
+        
+        .card-gaming {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid #1e40af;
+            box-shadow: 0 0 20px rgba(30, 64, 175, 0.2);
+            backdrop-filter: blur(12px);
+        }
+        
+        .input-box {
+            background: #0f172a;
+            border: 1px solid #334155;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .input-box:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
+            outline: none;
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-lg">
+        <div class="text-center mb-8">
+            <h1 class="font-gaming text-4xl font-black italic tracking-tighter text-blue-500">
+                ZEXX<span class="text-white">CLAN</span>
+            </h1>
+            <p class="text-gray-500 text-xs uppercase tracking-[0.4em] mt-1">Official Member by Kenzz</p>
+        </div>
+
+        <div id="formContainer" class="card-gaming rounded-3xl p-8 relative overflow-hidden">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-6 w-1.5 bg-blue-600 rounded-full"></div>
+                <h2 class="text-xl font-bold tracking-tight">Formulir Anggota</h2>
+            </div>
+
+            <form id="memberForm" class="space-y-5">
+                <div>
+                    <label class="block text-xs font-bold text-blue-400 uppercase mb-2 ml-1">Nama Lengkap</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama anda..." required 
+                        class="w-full input-box rounded-xl p-4 text-white">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-blue-400 uppercase mb-2 ml-1">Umur</label>
+                        <input type="number" id="umur" placeholder="Umur" required 
+                            class="w-full input-box rounded-xl p-4 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-blue-400 uppercase mb-2 ml-1">Gender</label>
+                        <select id="gender" required class="w-full input-box rounded-xl p-4 text-white cursor-pointer appearance-none">
+                            <option value="" disabled selected>Pilih</option>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-blue-400 uppercase mb-2 ml-1">Asal Kota</label>
+                    <input type="text" id="kota" placeholder="Contoh: Jakarta" required 
+                        class="w-full input-box rounded-xl p-4 text-white">
+                </div>
+
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-xl shadow-lg shadow-blue-900/40 transition-all active:scale-95 uppercase tracking-widest mt-2">
+                    Daftar Sekarang
+                </button>
+            </form>
+        </div>
+
+        <div id="successView" class="hidden fade-in card-gaming rounded-3xl p-8 text-center border-blue-500/50">
+            <div class="mb-4 text-5xl">🥰</div>
+            <h2 class="text-xl font-bold mb-2">Pendaftaran Berhasil!</h2>
+            <p class="text-gray-400 text-sm mb-8 leading-relaxed">Pendaftaran berhasil, silahkan pilih mau bergabung dimana:</p>
+            
+            <div class="space-y-4">
+                <a href="https://chat.whatsapp.com/He8hC7d0Rn4AjEUPnkeuwS" target="_blank"
+                    class="flex items-center justify-center gap-3 w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-4 rounded-xl transition-all">
+                    <span>👥</span> Gabung Grup WhatsApp
+                </a>
+                
+                <a href="https://whatsapp.com/channel/0029Vb7za6rJ93wPOGzAV62V" target="_blank"
+                    class="flex items-center justify-center gap-3 w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-xl transition-all">
+                    <span>📢</span> Saluran WhatsApp
+                </a>
+            </div>
+            
+            <p class="mt-8 text-[10px] text-gray-600 uppercase tracking-widest cursor-pointer hover:text-gray-400" onclick="location.reload()">
+                Kembali ke halaman awal
+            </p>
+        </div>
+
+        <footer class="mt-10 text-center">
+            <p class="text-gray-600 text-[10px] font-bold uppercase tracking-[0.4em]">
+                &copy; 2026 Zexx Clan by Kenzz
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('memberForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Animasi transisi
+            document.getElementById('formContainer').classList.add('hidden');
+            document.getElementById('successView').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        });
+    </script>
+
+</body>
+</html>
